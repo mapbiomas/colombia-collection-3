@@ -5,7 +5,7 @@
  * ==============================================================================
  * @version       1.0
  * @update        December 2024
- * @attribution   MapBiomas Colombia (GAIA AMAZON FUNDATION)
+ * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Generates stable pixel masks from time-series land use/land
  *                cover (LULC) classifications. These masks are used for training
  *                sample extraction in subsequent steps. The script applies class
@@ -21,7 +21,7 @@
  *                - 'original': Comma-separated class IDs to replace (e.g., '21,25,33')
  *                - 'new': Comma-separated target class IDs (e.g., '27,27,27')
  * @outputs       - Earth Engine Asset: A single-band image representing stable
- *                pixels per region (saved to the 'muestras-estables' folder).
+ *                pixels per region (saved to the 'stable-samples' folder).
  * ==============================================================================
  */
 
@@ -58,7 +58,7 @@ var leyendaPanel = require('users/mapbiomas_caribe/public_repo_mbcolombia:mbcolo
 var palettes = require('users/mapbiomas_caribe/public_repo_mbcolombia:mbcolombia-col3/modules/Palettes.js');
 var basePath = 'projects/ee-mapbiomasdeveloper/assets/'
 var assets = {
-  basePath: basePath + 'LULC/COLLECTION3/MUESTRAS/MUESTRAS_ESTABLES',
+  basePath: basePath + 'LULC/COLLECTION3/SAMPLES/STABLE_SAMPLES',
   regions:  basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/clasificacion-regiones-3-buffer-250m',
   clasificacionBase: 'projects/mapbiomas-public/assets/colombia/collection2/mapbiomas_colombia_collection2_integration_v1',
   canopy_height: 'users/nlang/ETH_GlobalCanopyHeight_2020_10m_v1',
@@ -153,7 +153,7 @@ Map.addLayer(stablePixels, vizParams, 'Stable Pixels');
 // ==============================================================================
 
 var imageName = 'ME-' + countryRegion + '-' + versionOutput;
-var assetId = assets.basePath + '/muestras-estables/' + imageName;
+var assetId = assets.basePath + '/stable-samples/' + imageName;
 
 Export.image.toAsset({
   image: stablePixels.toInt8(),
@@ -206,7 +206,7 @@ function getMosaic(regionObj) {
  */
 function getRegion(regionPath, regionId) {
   var regionFeature = ee.FeatureCollection(regionPath)
-    .filterMetadata("id_regionC", "equals", regionId);
+    .filter(ee.Filter.eq('id_regionC', regionId));
 
   var setVersion = function(item) { return item.set('version', 1); };
   var regionRasterMask = regionFeature

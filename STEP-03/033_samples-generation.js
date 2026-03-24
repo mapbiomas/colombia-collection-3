@@ -5,7 +5,7 @@
  * ==============================================================================
  * @version       1.0
  * @update        December 2024
- * @attribution   MapBiomas Colombia (Fundación Natura / Raisg)
+ * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Calculates proportional sample sizes based on class areas, 
  * generates stratified random points across stable pixels, and 
  * extracts multitemporal spectral variables and altitude data 
@@ -49,9 +49,9 @@ var assets = {
   regions: basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/clasificacion-regiones-3-buffer-250m',
   clasificacionBase: 'projects/mapbiomas-public/assets/colombia/collection2/mapbiomas_colombia_collection2_integration_v1',
   regionesMosaicos: basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/regiones-mosaicos-2024',
-  stablePixels: basePath + 'LULC/COLLECTION3/MUESTRAS/MUESTRAS_ESTABLES/muestras-estables/',
-  classAreas: basePath + 'LULC/COLLECTION3/MUESTRAS/AREAS_CLASE_REGION/',
-  outputs: basePath + 'LULC/COLLECTION3/MUESTRAS/PUNTOS_ESTABLES/',
+  stablePixels: basePath + 'LULC/COLLECTION3/SAMPLES/STABLE_SAMPLES/stable-samples/',
+  classAreas: basePath + 'LULC/COLLECTION3/SAMPLES/AREAS_CLASE_REGION/',
+  outputs: basePath + 'LULC/COLLECTION3/SAMPLES/STABLE_POINTS/',
 };
 
 // ==============================================================================
@@ -187,7 +187,7 @@ param.yearsPreview.forEach(function(year) {
  */
 function getRegion(regionPath, regionId) {
   var regionFeature = ee.FeatureCollection(regionPath)
-    .filterMetadata("id_regionC", "equals", regionId);
+    .filter(ee.Filter.eq('id_regionC', regionId));
   
   var setVersion = function(item) { return item.set('version', 1); };
   var regionMask = regionFeature

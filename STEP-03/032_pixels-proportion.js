@@ -5,7 +5,7 @@
  * ==============================================================================
  * @version       1.0
  * @update        December 2024
- * @attribution   MapBiomas Colombia (Fundación Natura / Raisg)
+ * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Calculates the area (in km²) for each class within a specified
  *                region to balance training samples. The calculation is based
  *                either on a specific reference year (with remapping applied)
@@ -44,11 +44,12 @@ var param = {
 // ==============================================================================
 
 var leyendaPanel = require('users/mapbiomas_caribe/public_repo_mbcolombia:mbcolombia-col3/modules/leyendaC3');
+var mapbiomasPalette = require('users/mapbiomas_caribe/public_repo_mbcolombia:mbcolombia-col3/modules/Palettes.js').get('ColombiaCol3');
 var basePath = 'projects/ee-mapbiomasdeveloper/assets/'
 var assets = {
   regions: basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/clasificacion-regiones-3-buffer-250m',
   clasificacionBase: 'projects/mapbiomas-public/assets/colombia/collection2/mapbiomas_colombia_collection2_integration_v1',
-  stablePixels: basePath + 'LULC/COLLECTION3/MUESTRAS/MUESTRAS_ESTABLES/muestras-estables/',
+  stablePixels: basePath + 'LULC/COLLECTION3/SAMPLES/STABLE_SAMPLES/stable-samples/',
   canopy_height: "users/nlang/ETH_GlobalCanopyHeight_2020_10m_v1"
 };
 
@@ -94,9 +95,7 @@ print('Area layer per class:', areas);
 // 5. VISUALIZATION
 // ==============================================================================
 
-var palettes = require('users/mapbiomas/modules:Palettes.js');
-var mapbiomasPalette = palettes.get('classification9');
-var viz = { min: 0, max: 69, palette: mapbiomasPalette, format: 'png' };
+var viz = { min: 0, max: mapbiomasPalette.length-1, palette: mapbiomasPalette, format: 'png' };
 
 Map.addLayer(reference, viz, 'Reference Layer');
 
@@ -110,7 +109,7 @@ print('Exporting Table Name:', tableName);
 exportFeatures(
   areas,
   tableName,
-  basePath + 'LULC/COLLECTION3/MUESTRAS/AREAS_CLASE_REGION/' + tableName,
+  basePath + 'LULC/COLLECTION3/SAMPLES/AREAS_CLASE_REGION/' + tableName,
   param.driveFolder
 );
 
@@ -134,7 +133,7 @@ function getVersion(cicle) {
  */
 function getRegion(regionPath, regionImagePath, regionId) {
   var regionFeature = ee.FeatureCollection(regionPath)
-    .filterMetadata("id_regionC", "equals", regionId);
+    .filter(ee.Filter.eq('id_regionC', regionId));
 
   var setVersion = function(item) { return item.set("version", 1); };
   var regionMask = regionFeature

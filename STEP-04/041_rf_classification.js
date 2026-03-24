@@ -5,7 +5,7 @@
  * ==============================================================================
  * @version       1.0
  * @update        December 2024
- * @attribution   MapBiomas Colombia (Fundación Natura / Raisg)
+ * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Trains a Random Forest classifier using pre-calculated
  *                training samples and multitemporal mosaic variables. Applies
  *                the trained model to classify land cover across all specified
@@ -18,6 +18,18 @@
  *                classification for all years.
  *                - Google Drive: Classification image (optional) and Variable
  *                Importance CSV (optional).
+ * @geom_struct   EXTRA STABLE SAMPLES (additionalSamples):
+ *                Must be imported as a FeatureCollection in the Code Editor.
+ *                No properties required on features — class ID and sample
+ *                count are defined via the 'classes' and 'points' arrays
+ *                in the param object (parallel to 'polygons').
+ *
+ *                NON-STABLE SAMPLES (additionalSamplesNoStable):
+ *                Must be imported as a FeatureCollection in the Code Editor.
+ *                Each feature must contain the following properties:
+ *                - 't0'        : first year the sample is valid (e.g., 2018)
+ *                - 't1'        : last year the sample is valid (e.g., 2023)
+ *                - 'reference' : class ID (e.g., 3)
  * ==============================================================================
  */
 
@@ -121,14 +133,18 @@ var param = {
   out_clasific: 1,
   tileScale: 16,
 
-  // EXTRA STABLE SAMPLES: Add geometries imported in the Code Editor here
+  // EXTRA STABLE SAMPLES: FeatureCollection imported in the Code Editor.
+  // No properties required on features — class and point count are defined
+  // in 'classes' and 'points' below (parallel arrays to 'polygons').
   additionalSamples: {
     polygons: [Muestra25],
     classes: [25],
     points: [1000]
   },
 
-  // NON-STABLE SAMPLES: Muestra24_1985_1990, Muestra27_1985_1990, Muestra27_1985
+  // NON-STABLE SAMPLES: FeatureCollection imported in the Code Editor.
+  // Each feature must have: 't0' (start year), 't1' (end year), 'reference' (class ID).
+  // Reference: Muestra24_1985_1990, Muestra27_1985_1990, Muestra27_1985
   additionalSamplesNoStable: {
     polygons: [
       Muestra3_2023_2024,
@@ -189,7 +205,7 @@ var raster = ee.Image(basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/RASTERS/col-clasi
 // ==============================================================================
 
 var region = ee.FeatureCollection(basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/clasificacion-regiones-3-buffer-250m')
-  .filterMetadata("id_regionC", "equals", param.regionId);
+  .filter(ee.Filter.eq('id_regionC', param.regionId));
 
 var regionMask = region
   .map(function(item) { return item.set('version', 1); })
@@ -217,7 +233,7 @@ var vSamples = param.input_samples;
 var vOutClas = param.out_clasific;
 
 // Training samples
-var samplesPath = basePath + 'LULC/COLLECTION3/MUESTRAS/PUNTOS_ESTABLES/';
+var samplesPath = basePath + 'LULC/COLLECTION3/MUESTRAS/STABLE_POINTS/';
 var trainingSamples = ee.FeatureCollection(
   samplesPath + 'samples-COLOMBIA-' + param.regionId + '-' +
   param.samples_start_end[0] + '-' + param.samples_start_end[1] + '-p03-' + vSamples

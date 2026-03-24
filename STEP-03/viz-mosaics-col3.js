@@ -5,7 +5,7 @@
  * ==============================================================================
  * @version       1.0
  * @update        December 2024
- * @attribution   MapBiomas Colombia (Fundación Natura / Raisg)
+ * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Generates a synchronized grid of maps to visually inspect
  *                multitemporal mosaics and land cover classifications across
  *                the entire time series.
@@ -130,7 +130,7 @@ ui.root.setLayout(ui.Panel.Layout.Flow("vertical"));
  */
 function getRegion(regionPath, regionId) {
   var regionFeature = ee.FeatureCollection(regionPath)
-    .filterMetadata("id_regionC", "equals", regionId);
+    .filter(ee.Filter.eq('id_regionC', regionId));
 
   var setVersion = function(item) { return item.set('version', 1); };
   var regionMask = regionFeature
