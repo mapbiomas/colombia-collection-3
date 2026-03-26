@@ -4,7 +4,7 @@
  * STEP 03-3: TRAINING SAMPLE GENERATION & VARIABLE SELECTION
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Calculates proportional sample sizes based on class areas, 
  * generates stratified random points across stable pixels, and 

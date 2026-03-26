@@ -4,7 +4,7 @@
  * STEP 05: ADJUSTED FREQUENCY FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies a frequency-based majority filter with optional spatial
  *                restriction to a user-drawn region. When REGION_APPLY contains

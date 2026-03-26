@@ -4,7 +4,7 @@
  * STEP 05: JOIN COLLECTIONS 2 AND 3
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Merges the Collection 2 integration image with new yearly bands
  *                from Collection 3, extending the time series beyond the

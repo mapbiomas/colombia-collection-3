@@ -4,7 +4,7 @@
  * STEP 05: TEMPORAL FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies a sliding-window temporal filter to reduce class noise
  *                across the time series. Isolated changes that revert within

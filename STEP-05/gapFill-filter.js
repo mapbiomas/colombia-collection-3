@@ -4,7 +4,7 @@
  * STEP 05: TEMPORAL GAP-FILL FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies a bidirectional temporal gap-fill to the classification
  *                image, propagating known pixel values forward (t0 → tn) and

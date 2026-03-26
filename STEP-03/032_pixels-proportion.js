@@ -4,7 +4,7 @@
  * STEP 03-2: AREA CALCULATION FOR TRAINING SAMPLE EXTRACTION
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Calculates the area (in km²) for each class within a specified
  *                region to balance training samples. The calculation is based

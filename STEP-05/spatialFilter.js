@@ -4,7 +4,7 @@
  * STEP 05: SPATIAL FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies a spatial filter to remove isolated pixel patches from
  *                the classification. Patches with fewer connected pixels than

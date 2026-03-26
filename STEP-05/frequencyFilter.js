@@ -4,7 +4,7 @@
  * STEP 05: FREQUENCY FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies a frequency-based filter to stabilize land cover
  *                classifications over the time series. Pixels where a native

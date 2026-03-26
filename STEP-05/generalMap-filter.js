@@ -4,7 +4,7 @@
  * STEP 05: GENERAL MAP SPATIAL FILTER
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Applies geometry-based spatial remapping to the classification
  *                image. Each geometry defines a spatial area and a class

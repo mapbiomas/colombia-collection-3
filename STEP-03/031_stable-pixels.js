@@ -4,7 +4,7 @@
  * STEP 03-1: CALCULATION OF STABLE PIXELS AND EXCLUSION AREAS
  * ==============================================================================
  * @version       1.0
- * @update        December 2024
+ * @update        March 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Generates stable pixel masks from time-series land use/land
  *                cover (LULC) classifications. These masks are used for training
