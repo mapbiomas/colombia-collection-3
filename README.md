@@ -53,13 +53,13 @@ For full methodological details, read the [Colombia Collection 3 ATBD](https://c
 
 Specialized classification workflows run alongside the general LULC pipeline to map specific ecosystems and land uses at greater detail:
 
-| Theme | Repository | Class 
-|---|---|---|---|
-| Mangrove | [colombia-mangrove](https://github.com/mapbiomas/colombia-mangrove) | 5 
-| Flooded | [colombia-wetlands](https://github.com/mapbiomas/colombia-wetlands) | 11 
-| Mining | [colombia-mining](https://github.com/mapbiomas/colombia-mining) | 30 
-| Urban Area | [colombia-urban-area](https://github.com/mapbiomas/colombia-urban-area) | 24 
-| Glacier | [colombia-glacier](https://github.com/mapbiomas/colombia-glacier) | 34 
+| Theme | Repository |
+|---|---|
+| Mangrove | [colombia-mangrove](https://github.com/mapbiomas/colombia-mangrove) |
+| Flooded | [colombia-wetlands](https://github.com/mapbiomas/colombia-wetlands) |
+| Mining | [colombia-mining](https://github.com/mapbiomas/colombia-mining) |
+| Urban Area | [colombia-urban-area](https://github.com/mapbiomas/colombia-urban-area) |
+| Glacier | [colombia-glacier](https://github.com/mapbiomas/colombia-glacier) |
 
 ## 📊 Results
 
