@@ -56,7 +56,8 @@ Specialized classification workflows run alongside the general LULC pipeline to 
 | Theme | Repository |
 |---|---|
 | Mangrove | [colombia-mangrove](https://github.com/mapbiomas/colombia-mangrove) |
-| Flooded | [colombia-wetlands](https://github.com/mapbiomas/colombia-wetlands) |
+| Flooded | [colombia-flooded](https://github.com/mapbiomas/colombia-flooded) |
+| Wetlands | [colombia-wetlands](https://github.com/mapbiomas/colombia-wetlands) |
 | Mining | [colombia-mining](https://github.com/mapbiomas/colombia-mining) |
 | Urban Area | [colombia-urban-area](https://github.com/mapbiomas/colombia-urban-area) |
 | Glacier | [colombia-glacier](https://github.com/mapbiomas/colombia-glacier) |
